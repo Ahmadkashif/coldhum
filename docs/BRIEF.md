@@ -1,14 +1,14 @@
 # Customer brief: P4 Gradient Lab (Coldhum)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Small add-on
 
 **Customer:** Commercial refrigeration service companies
 
-**Their pain:** "The tech listens to the compressor twice a year; the leak starts between visits."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "The tech listens to the compressor twice a year; the leak starts between visits."
 
-**Evidence:** Unsourced (model-written) · fit inferred. Vault entry `niches/hvac-contractors/refrigeration-specialists/build.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Unsourced (model-written) · fit inferred. Research vault entry `niches/hvac-contractors/refrigeration-specialists/build.md`.
 
 ## What changes in the build
 
@@ -28,7 +28,7 @@ Accuracy and expected calibration error (ECE) on held-out machines.
 
 > A failure alarm that says 90% has to be right about 9 times in 10, so I measured calibration, not just accuracy.
 
-## Before saying it in public
+## Limits and guardrails
 
 - This is the weakest pick. There is no compressor audio, and the vault's own fix uses temperature and pressure sensors, not sound.
 - The $500-1,500 emergency call against $200-400 scheduled is unsourced.
