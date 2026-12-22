@@ -1,0 +1,16 @@
+$ ./vl -m p04_gradlab autograd
+
+== One neuron: loss = (tanh(w * x + b) - 1) squared ==
+number     value    gradient
+---------  -------  --------
+x           2.0000    0.9755
+w          -0.5000   -3.9020
+b           0.2500   -1.9510
+w * x      -1.0000   -1.9510
+w * x + b  -0.7500   -1.9510
+tanh       -0.6351   -3.2703
+loss        2.6737    1.0000
+
+== 20 random graphs of 12 steps, against PyTorch ==
+largest gap in a value                             8.9e-16
+largest gap in a gradient                          8.9e-16 (must be below 1e-6)

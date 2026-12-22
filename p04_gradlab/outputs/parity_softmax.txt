@@ -1,0 +1,22 @@
+$ ./vl -m p04_gradlab parity --model softmax
+
+== softmax: NumPy against PyTorch on one batch of 64 digits ==
+quantity  largest gap
+--------  -----------
+loss          4.4e-16
+W0            0.0e+00
+b0            1.2e-15
+
+== Then 10 epochs of training from the same start ==
+epoch  NumPy loss  PyTorch loss
+-----  ----------  ------------
+    1    0.835133      0.835133
+    2    0.559406      0.559406
+    3    0.440412      0.440412
+    4    0.372770      0.372770
+    5    0.327707      0.327707
+    6    0.295556      0.295556
+    7    0.270989      0.270989
+    8    0.251615      0.251615
+    9    0.235811      0.235811
+   10    0.222494      0.222494

@@ -1,0 +1,24 @@
+$ ./vl -m p04_gradlab parity --inject probs-as-logits
+
+== mlp: NumPy against PyTorch on one batch of 64 digits ==
+quantity  largest gap
+--------  -----------
+loss          9.0e-02
+W0            2.6e-01
+b0            1.9e-01
+W1            6.5e-01
+b1            7.8e-01
+
+== Then 10 epochs of training from the same start ==
+epoch  NumPy loss  PyTorch loss
+-----  ----------  ------------
+    1    0.984105      2.122233
+    2    0.589305      1.802953
+    3    0.415322      1.494499
+    4    0.322161      1.232031
+    5    0.263039      1.008757
+    6    0.223268      0.826758
+    7    0.193790      0.684479
+    8    0.171750      0.578510
+    9    0.153933      0.498940
+   10    0.139498      0.437411

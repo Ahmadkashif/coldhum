@@ -1,0 +1,15 @@
+$ ./vl -m p04_gradlab gradcheck --model mlp --inject wrong-tanh-grad
+
+== Hand-written gradient against a nudge of 1e-05 ==
+model         weights  relative error  verdict
+------------  -------  --------------  -------
+mlp 6 tanh    W0              4.0e-01  WRONG
+mlp 6 tanh    b0              5.2e-01  WRONG
+mlp 6 tanh    W1              1.2e-10  ok
+mlp 6 tanh    b1              1.2e-10  ok
+mlp 6-5 relu  W0              1.5e-10  ok
+mlp 6-5 relu  b0              2.4e-10  ok
+mlp 6-5 relu  W1              9.3e-11  ok
+mlp 6-5 relu  b1              1.3e-10  ok
+mlp 6-5 relu  W2              6.4e-11  ok
+mlp 6-5 relu  b2              1.6e-10  ok
