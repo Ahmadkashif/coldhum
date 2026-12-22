@@ -41,7 +41,7 @@ def summarise(p: np.ndarray, p_t: np.ndarray, faulty: np.ndarray, n_bins: int = 
             "nll": log_loss(p, faulty), "nll_t": log_loss(p_t, faulty)}
 
 
-# [S18] clips from one block are near copies, so resample blocks, not clips
+# [S20] clips from one block are near copies, so resample blocks, not clips
 def block_draws(blocks: np.ndarray, seed: int, n: int = N_RESAMPLES) -> list[np.ndarray]:
     """Row numbers for each resample. Healthy and failing blocks are drawn apart, per machine."""
     rng, members = np.random.default_rng(seed), {b: np.flatnonzero(blocks == b) for b in np.unique(blocks)}

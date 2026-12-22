@@ -51,7 +51,7 @@ def held_out_scores(x: np.ndarray, y: np.ndarray, groups: np.ndarray, config: Tr
     return scores
 
 
-# [S19] choose the settings without the test machine
+# [S17] choose the settings without the test machine
 def choose(x: np.ndarray, y: np.ndarray, groups: np.ndarray, model: str, seed: int) -> tuple[TrainConfig, np.ndarray]:
     """The setting with the lowest held-out loss, plus its held-out scores for the temperature."""
     tried = [(c, held_out_scores(x, y, groups, c)) for c in grid(model, seed)]

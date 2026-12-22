@@ -50,7 +50,7 @@ def test_autograd_matches_torch(seed):
     assert value_gap < 1e-6 and grad_gap < 1e-6
 
 
-# [S] the scalar network separates the moons
+# the scalar network separates the moons
 def test_moons_reach_100_percent():
     points, labels = make_moons(60, 0.08, seed=4)
     _, history, _ = train_moons(points, labels, hidden=6, steps=120, lr=1.0, seed=4)

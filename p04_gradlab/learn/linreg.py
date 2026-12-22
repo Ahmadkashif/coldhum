@@ -40,7 +40,7 @@ def solve(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     return np.linalg.lstsq(x, y, rcond=None)[0]
 
 
-# [S6] mean squared error and its slope
+# [S8] mean squared error and its slope
 def loss_and_gradient(w: np.ndarray, x: np.ndarray, y: np.ndarray) -> tuple[float, np.ndarray]:
     error = x @ w - y
     return float(np.mean(error ** 2)), 2.0 * x.T @ error / len(y)
@@ -56,7 +56,7 @@ def largest_stable_rate(x: np.ndarray) -> float:
     return 2.0 / float(curvature(x)[0])
 
 
-# [S7] walk downhill
+# [S9] walk downhill
 def descend(x: np.ndarray, y: np.ndarray, lr: float, steps: int) -> tuple[np.ndarray, np.ndarray]:
     """Batch gradient descent from zero. Returns the weights and the loss before each step."""
     w, losses = np.zeros(x.shape[1]), []

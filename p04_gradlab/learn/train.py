@@ -62,7 +62,7 @@ def one_epoch(net: Net, x: np.ndarray, y: np.ndarray, config: TrainConfig, rng: 
             net.params[name] -= config.lr * running[name]
 
 
-# [S11] train, and keep the weights from the best validation epoch
+# [S13] train, and keep the weights from the best validation epoch
 def fit(x: np.ndarray, y: np.ndarray, config: TrainConfig, n_classes: int, x_val: np.ndarray | None = None,
         y_val: np.ndarray | None = None) -> Fitted:
     scaler = Scaler.fit(x) if config.standardize else None

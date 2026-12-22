@@ -60,7 +60,7 @@ class Net:
         weights = sum(float(np.sum(self.params[f"W{i}"] ** 2)) for i in range(self.n_layers))
         return negative_log_likelihood(log_softmax(self.scores(x)), y) + 0.5 * l2 * weights
 
-    # [S10] backprop by hand: the error arrives, is shared out, and moves one layer down
+    # [S15] backprop by hand: the error arrives, is shared out, and moves one layer down
     def gradients(self, x: np.ndarray, y: np.ndarray, l2: float = 0.0) -> dict[str, np.ndarray]:
         scores, kept = self.forward(x)
         error = score_gradient(log_softmax(scores), y)               # (n, classes)

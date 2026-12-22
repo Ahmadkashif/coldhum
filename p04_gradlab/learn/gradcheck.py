@@ -16,7 +16,7 @@ DEFAULT_NUDGE = 1e-5     # near the best trade between curve error and rounding 
 PASS_BELOW = 1e-6        # relative error that counts as a match in 64-bit floats
 
 
-# [S5] slope from two nearby points
+# [S7] slope from two nearby points
 def numeric_gradient(loss: Callable[[], float], array: np.ndarray, nudge: float = DEFAULT_NUDGE) -> np.ndarray:
     """Central difference for each entry of `array`, which `loss` reads. The array is restored."""
     gradient = np.zeros_like(array)

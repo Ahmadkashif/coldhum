@@ -27,7 +27,7 @@ class Value:
     def __repr__(self) -> str:
         return f"Value(data={self.data:.4f}, grad={self.grad:.4f})"
 
-    # [S1] every operation knows its own small derivative
+    # [S5] every operation knows its own small derivative
     def __add__(self, other) -> "Value":
         other = as_value(other)
         out = Value(self.data + other.data, (self, other), "+")
@@ -94,7 +94,7 @@ class Value:
     __radd__ = __add__
     __rmul__ = __mul__
 
-    # [S2] the chain rule, run once per node, result first
+    # [S5] the chain rule, run once per node, result first
     def backward(self) -> None:
         """Fill in `grad` for every number this one depends on. Gradients add up across calls."""
         order = topological_order(self)

@@ -35,7 +35,7 @@ def confusion(truth: np.ndarray, guess: np.ndarray) -> np.ndarray:
     return table
 
 
-# [S13] one split, one model: accuracy, curves, and scores kept for calibration
+# [S13, S14] one split, one model: accuracy, curves, and scores kept for calibration
 def run_split(split: Split, config: TrainConfig) -> dict:
     fitted = fit(split.x, split.y, config, N_DIGITS, split.x_val, split.y_val)
     scores, val = fitted.scores(split.x_test), fitted.scores(split.x_val)

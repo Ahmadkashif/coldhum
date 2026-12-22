@@ -56,7 +56,7 @@ def run(graph: dict, inputs: list):
     return total
 
 
-# [S1] the same graph, twice
+# [S5] the same graph, twice
 def compare_with_torch(graph: dict) -> tuple[float, float]:
     """Largest gap in the value and in the input gradients."""
     ours = [Value(v) for v in graph["inputs"]]

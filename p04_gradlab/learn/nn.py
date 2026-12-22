@@ -43,7 +43,7 @@ class Layer:
         return [p for n in self.neurons for p in n.parameters()]
 
 
-# [S3] layers of neurons; only the last one is left unsquashed
+# [S6] layers of neurons; only the last one is left unsquashed
 class MLP:
     def __init__(self, sizes: list[int], seed: int) -> None:
         rng = random.Random(seed)
@@ -88,7 +88,7 @@ def paused_garbage_collector():
             gc.enable()
 
 
-# [S4] the training loop: predict, measure, push back, step
+# [S6] the training loop: predict, measure, push back, step
 @paused_garbage_collector()
 def train_moons(points: np.ndarray, labels: np.ndarray, hidden: int, steps: int, lr: float, seed: int,
                 zero_grad: bool = True, snapshot_every: int = 0, stop_at_perfect: bool = True

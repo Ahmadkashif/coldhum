@@ -10,10 +10,11 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import re
 import sys
 from pathlib import Path
 
-from p04_gradlab import DEFAULT_SEED, MAX_WORKERS, OUTPUT_DIR, commands as c
+from p04_gradlab import DEFAULT_SEED, MAX_WORKERS, OUTPUT_DIR, PACKAGE_DIR, commands as c
 from p04_gradlab.faults import FAULTS
 from p04_gradlab.learn.calibrate import DEFAULT_BINS
 from p04_gradlab.learn.gradcheck import DEFAULT_NUDGE
@@ -23,6 +24,8 @@ from p04_gradlab.machine.evaluate import MODELS
 from p04_gradlab.snr import MATCH_STEPS
 
 KINDS = ("fan", "pump")
+
+LOCAL_DATA = re.compile(re.escape(str(PACKAGE_DIR.parent.parent)) + r"/[^/]+/data/")
 
 # Everything the deck shows. `all` runs these and saves each printout to outputs/<name>.txt.
 ALL_RUNS = [
@@ -37,14 +40,14 @@ ALL_RUNS = [
 
 
 class Tee:
-    """Print to the screen and to a file."""
+    """Print to the screen and to a file, without this computer's folder names."""
 
     def __init__(self, *streams) -> None:
         self.streams = streams
 
     def write(self, text: str) -> None:
         for s in self.streams:
-            s.write(text)
+            s.write(LOCAL_DATA.sub("data/", text))
 
     def flush(self) -> None:
         for s in self.streams:

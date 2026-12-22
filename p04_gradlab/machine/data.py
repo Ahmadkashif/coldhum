@@ -59,7 +59,7 @@ def load(kind: str = "fan", reference_blocks: int = REFERENCE_BLOCKS) -> Machine
                     (faulty == 0) & (block < reference_blocks), store["clip_id"])
 
 
-# [S16] what "normal" means depends on the protocol
+# [S17] what "normal" means depends on the protocol
 def healthy_zero(data: Machines, protocol: str, train_machines: list[str]) -> tuple[np.ndarray, np.ndarray]:
     """For each clip, the healthy average to subtract: (78 numbers, level).
 

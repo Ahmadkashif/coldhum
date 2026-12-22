@@ -42,7 +42,7 @@ def add_clips(data: md.Machines, paths: list[Path], reference: bool) -> md.Machi
     return md.Machines(*(np.concatenate([getattr(data, f), getattr(extra, f)]) for f in md.Machines.__dataclass_fields__))
 
 
-# [S21] one recording in, one probability out
+# [S2] one recording in, one probability out
 def score_file(path: Path, reference: Path | None, features: str, model: str) -> tuple[float, float]:
     """(probability of failing, share of failing clips in training)."""
     known = md.load("fan")
@@ -70,4 +70,5 @@ def run_score(args) -> None:
     kv("share of failing clips in training", f"{100 * trained_rate:.0f}", "%")
     restated = float(shift_prior(np.array([p]), trained_rate, args.prior)[0])
     kv(f"chance of failing if {100 * args.prior:g}% of machines fail", f"{100 * restated:.1f}", "%")
+    print("The recording must be made at the same microphone volume as the training clips.")
     print("Trained on four fans, not on compressors. Read REPORT.md before trusting this number.")

@@ -51,6 +51,23 @@ def beyond(kind: str) -> str:
     return f"**{kind.capitalize()}s**\n\n" + table(["Tested on", "Model", "Change in AUC", "95% interval"], rows)
 
 
+def effect(row: dict) -> str:
+    if row["low"] > 0:
+        return "helps"
+    return "hurts" if row["high"] < 0 else "makes no clear difference"
+
+
+def verdict(kind: str) -> str:
+    """One plain sentence per test, worded from the interval, never by hand."""
+    rows = {r["protocol"]: r for r in store.load(f"beyond_{kind}") if r["model"] == "softmax"}
+    return "\n".join(f"- {kind.capitalize()}s, {md.PROTOCOL_LABELS[p]}: adding the shape of the sound to loudness **{effect(r)}** "
+                     f"({r['difference']:+.2f} AUC)." for p, r in rows.items())
+
+
+def last_slip(moons: dict) -> int:
+    return max(i for i, h in enumerate(moons["history"]) if h["accuracy"] < 1)
+
+
 def section_learning() -> str:
     s, a, m, g = store.load("snr"), store.load("autograd"), store.load("moons"), store.load("gradcheck")
     good, raw = s["bowls"]
@@ -62,7 +79,7 @@ def section_learning() -> str:
     return f"""## 1. Gradients
 
 - Autograd matches PyTorch on {a['graphs']} random graphs. Largest gradient gap: {a['grad_gap']:.0e}.
-- The scalar network gets every one of 60 two-moons points right from step {m['first_perfect']}.
+- The scalar network first gets all 60 two-moons points right at step {m['first_perfect']}. It still slips now and then until step {last_slip(m)}.
 - The worst gradient check error is {max(r[2] for r in g['rows']):.0e}. The limit is 1e-6.
 
 ![Two moons](p04_gradlab/outputs/moons.png)
@@ -99,7 +116,7 @@ def section_digits() -> str:
 
 {table(["Model", "Official split", *names, "Mean of new speakers"], rows)}
 
-The official split shares speakers between training and test. With a new speaker, both models lose about 30 points. They learned six voices as much as ten digits. The network wins on known speakers and loses slightly on new ones: more freedom means it fits the training voices more closely.
+The official split shares speakers between training and test. With a new speaker, both models lose 28 to 30 points. They learned six voices as much as ten digits. The network wins on known speakers and loses slightly on new ones: more freedom means it fits the training voices more closely.
 
 The nearest-average row is recomputed here and scores one clip less than P2's own printout (84.0%).
 
@@ -132,7 +149,7 @@ def section_machines() -> str:
     kinds = [k for k in KINDS if k == "fan" or saved_pumps()]
     fan = {f: store.pick(store.load_machine("machine_fan"), protocol="unseen", features=f, model="softmax") for f in ("all", "level")}
     parts = "\n\n".join(headline(k) for k in kinds)
-    verdicts = (PACKAGE_DIR / "machine" / "FINDINGS.md").read_text()
+    verdicts = "Softmax, in words:\n\n" + "\n".join(verdict(k) for k in kinds)
     pictures = "\n".join(f"![{k}s](p04_gradlab/outputs/machine_{k}.png)" for k in kinds)
     return f"""## 5. Healthy or failing: the customer task
 
@@ -157,7 +174,8 @@ The headline is the unseen machine, softmax, all 78 numbers. On fans: AUC {fan['
 This compares "loudness + level removed" with "loudness only" on the same clips. The interval resamples whole blocks.
 
 {chr(10).join(beyond(k) + chr(10) for k in kinds)}
-{verdicts}"""
+{verdicts}
+"""
 
 
 def section_faults() -> str:

@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 
 
-# [S8] log of softmax that cannot overflow
+# [S11] log of softmax that cannot overflow
 def log_softmax(scores: np.ndarray, subtract_max: bool = True) -> np.ndarray:
     """Taking the largest score away first changes nothing on paper and keeps exp() finite."""
     shifted = scores - scores.max(axis=1, keepdims=True) if subtract_max else scores
@@ -27,7 +27,7 @@ def negative_log_likelihood(log_p: np.ndarray, y: np.ndarray) -> float:
     return float(-np.mean(log_p[np.arange(len(y)), y]))
 
 
-# [S9] the whole derivative: probabilities minus the truth
+# [S11] the whole derivative: probabilities minus the truth
 def score_gradient(log_p: np.ndarray, y: np.ndarray) -> np.ndarray:
     """d loss / d scores = (p - one_hot(y)) / n."""
     gradient = np.exp(log_p)

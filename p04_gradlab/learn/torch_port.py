@@ -46,7 +46,7 @@ def torch_loss(model: nn.Sequential, x: torch.Tensor, y: torch.Tensor, l2: float
     return nn.functional.cross_entropy(scores, y) + 0.5 * l2 * sum((m.weight ** 2).sum() for m in linears(model))
 
 
-# [S12] one batch, two implementations
+# [S15] one batch, two implementations
 def compare(net: Net, x: np.ndarray, y: np.ndarray, l2: float = 0.0, trap: str = "none") -> dict[str, float]:
     """Largest absolute difference in the loss and in each gradient."""
     model = build(net)

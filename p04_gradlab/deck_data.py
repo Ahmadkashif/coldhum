@@ -15,10 +15,9 @@ import numpy as np
 
 from p01_phoneline.console import kv, short_path
 from p01_phoneline.io import read_wav, write_wav
-from p04_gradlab import data_snr, store
+from p04_gradlab import OUTPUT_DIR, data_snr, store
 from p04_gradlab.demo import audio_path
 from p04_gradlab.learn.linreg import Scaler, with_bias
-from p04_gradlab.machine import data as md
 
 CLIP_SECONDS = 5.0
 CLIP_GAIN_DB = 20.0        # the originals are very quiet; the same gain for every clip
@@ -88,7 +87,8 @@ def write_deck_data(folder: Path) -> None:
     snr = store.load("snr")
     data = {"moons": moons, "gradcheck": {k: store.load("gradcheck")[k] for k in ("nudges", "sweep")}, "descent": descent_problem(),
             "snr": {k: snr[k] for k in ("truth", "guess", "mae", "mae_mean")}, "digits": digit_sets(),
-            "fan": machine_sets("fan"), "pump": machine_sets("pump"), "features": md.FEATURE_LABELS, "audio": write_audio(folder / "audio")}
+            "audio": write_audio(folder / "audio")}
+    data |= {kind: machine_sets(kind) for kind in ("fan", "pump") if (OUTPUT_DIR / f"machine_{kind}.json").exists()}
     path = folder / "data.js"
     path.write_text("/* Written by ./vl -m p04_gradlab deck-data. Real results, rounded. */\nwindow.P04=" + json.dumps(data, separators=(",", ":")) + ";\n")
     kv("deck data", short_path(path), f"{path.stat().st_size / 1e3:.0f} kB")

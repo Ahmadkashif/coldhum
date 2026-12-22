@@ -30,7 +30,7 @@ class Bin:
     accuracy: float       # share that came true
 
 
-# [S13] group predictions by stated confidence, then compare with what happened
+# [S16] group predictions by stated confidence, then compare with what happened
 def reliability(confidence: np.ndarray, correct: np.ndarray, n_bins: int = DEFAULT_BINS) -> list[Bin]:
     """Equal-width bins over 0 to 1. Empty bins are left out."""
     which = np.minimum((confidence * n_bins).astype(int), n_bins - 1)
@@ -60,7 +60,7 @@ def temperature_gradient(scores: np.ndarray, y: np.ndarray, log_t: float) -> flo
     return float(np.mean(scores[np.arange(len(y)), y] - (p * scores).sum(axis=1)) / np.exp(log_t))
 
 
-# [S14] one number, fitted on held-out examples, that softens or sharpens every answer
+# [S16] one number, fitted on held-out examples, that softens or sharpens every answer
 def fit_temperature(scores: np.ndarray, y: np.ndarray, lr: float = 0.5, steps: int = 500) -> float:
     """Gradient descent on log T, so T stays positive. The order of the classes never changes."""
     log_t = 0.0
@@ -79,7 +79,7 @@ def _in_unit(nats: np.ndarray, unit: str) -> np.ndarray:
     return nats / NATS_PER_BIT if unit == "bits" else nats
 
 
-# [S15] three measures that always add up: cross-entropy = entropy + KL
+# [S12] three measures that always add up: cross-entropy = entropy + KL
 def entropy(p: np.ndarray, unit: str = "nats") -> np.ndarray:
     """How unsure a distribution is. 0 when it is certain."""
     return _in_unit(-np.sum(np.where(p > 0, p * np.log(np.maximum(p, 1e-300)), 0.0), axis=-1), unit)

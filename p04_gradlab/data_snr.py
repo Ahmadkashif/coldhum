@@ -27,7 +27,7 @@ def spectral_flatness_db(x: np.ndarray) -> np.ndarray:
     return 10 * np.log10(np.exp(np.log(power).mean(axis=1)) / power.mean(axis=1))
 
 
-# [S6] a whole recording becomes seven numbers
+# [S8] a whole recording becomes seven numbers
 def clip_features(x: np.ndarray) -> np.ndarray:
     level_db, crossings = features_offline(x, FRAME, HOP)
     flatness = spectral_flatness_db(x)

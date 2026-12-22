@@ -101,7 +101,7 @@ def step_reliability(step: Stepper, r: dict) -> None:
 def step_temperature(step: Stepper, r: dict) -> None:
     step.start("Temperature: one dial that softens every answer",
                "Fitted on training fans the model had also not met, so it learns how wrong the\n"
-               "model gets on new fans. It can only move every answer towards 50%. It can't change\n"
+               "model gets on new fans. Above 1 it moves every answer towards 50%. It can't change\n"
                "which clip looks worse, so a reversed order stays reversed.")
     rows = [(m, f"{r['settings'][i]['t_machines']:.0f}", f"{v['ece']:.2f}", f"{v['ece_t']:.2f}", f"{v['auc']:.2f}", f"{v['auc']:.2f}")
             for i, (m, v) in enumerate(r["machines"].items())]
@@ -110,9 +110,9 @@ def step_temperature(step: Stepper, r: dict) -> None:
 
 
 def step_prior(step: Stepper, prior: float) -> None:
-    step.start("One in four was our choice, not the real world",
-               "We picked 100 failing clips for every 250 healthy ones we score. Faults in the field\n"
-               f"are rarer. If {100 * prior:g}% of machines were failing, the same evidence would mean:")
+    step.start("The share of failing clips was our choice",
+               "We score 100 failing clips for every 250 healthy ones, about 2 in 7. In the field,\n"
+               f"faults are rarer. If {100 * prior:g}% of machines were failing, the same evidence would mean:")
     p = np.array([0.5, 0.9, 0.99])
     print_table(["model says", "restated"], [(f"{100 * a:.0f}%", f"{100 * b:.1f}%") for a, b in zip(p, shift_prior(p, TRAINED_RATE, prior))])
     print(f"The {100 * prior:g}% is an assumption. Change it with --prior.")
