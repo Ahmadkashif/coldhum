@@ -70,6 +70,8 @@ From this folder:
 
 It reads P2's feature store and P3's noise benchmark. To build the machine data, run `./vl -m p02_features fetch-machine --type pump`, then `./vl -m p02_features store build --set machine --type pump`. The same works for `fan`.
 
+The slowest command is `machine --type fan`: 6 min 8 s in one process. With `--workers 4` it took 2 min 5 s and saved the same results. Both were timed once on a shared, busy machine.
+
 `./vl` runs the shared environment of the study-track workspace on 8 of the 16 cores at low priority. Outside that workspace, use any Python 3.12 environment with numpy, scipy, matplotlib, torch (CPU) and the packages in `requirements-extra.txt`.
 
 ## Read more
