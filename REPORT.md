@@ -113,7 +113,39 @@ Always saying "healthy" is right 71.4% of the time.
 | 3. known machine, new blocks | loudness + level removed | softmax | 93.6% | 90.5% | 0.973 | 0.048 | 0.047 | 0.92 / 0.99 / 0.99 / 1.00 |
 | 3. known machine, new blocks | loudness + level removed | mlp | 94.3% | 91.5% | 0.977 | 0.039 | 0.038 | 0.92 / 0.99 / 0.99 / 1.00 |
 
+### Pumps (the clean test: run once, after the settings were fixed)
+
+Always saying "healthy" is right 71.4% of the time.
+
+| Tested on | Features | Model | Right | Balanced | AUC | ECE | ECE with T | AUC per machine |
+|---|---|---|---|---|---|---|---|---|
+| 1. unseen machine | all 78 numbers | softmax | 78.1% | 76.1% | 0.856 | 0.155 | 0.201 | 0.85 / 0.91 / 0.71 / 0.95 |
+| 1. unseen machine | all 78 numbers | mlp | 77.4% | 75.7% | 0.860 | 0.156 | 0.195 | 0.86 / 0.92 / 0.72 / 0.94 |
+| 1. unseen machine | loudness only | softmax | 81.9% | 68.4% | 0.768 | 0.098 | 0.082 | 0.99 / 0.64 / 0.67 / 0.77 |
+| 1. unseen machine | loudness only | mlp | 81.6% | 68.0% | 0.704 | 0.103 | 0.094 | 0.99 / 0.64 / 0.42 / 0.77 |
+| 1. unseen machine | level removed (77) | softmax | 75.2% | 69.9% | 0.798 | 0.147 | 0.186 | 0.82 / 0.81 / 0.71 / 0.86 |
+| 1. unseen machine | level removed (77) | mlp | 74.4% | 70.2% | 0.795 | 0.150 | 0.184 | 0.82 / 0.81 / 0.71 / 0.84 |
+| 1. unseen machine | loudness + level removed | softmax | 80.0% | 74.8% | 0.872 | 0.139 | 0.178 | 0.89 / 0.90 / 0.75 / 0.95 |
+| 1. unseen machine | loudness + level removed | mlp | 79.5% | 75.4% | 0.874 | 0.148 | 0.172 | 0.89 / 0.90 / 0.77 / 0.94 |
+| 2. unseen, with a healthy reference | all 78 numbers | softmax | 76.7% | 61.1% | 0.788 | 0.151 | 0.155 | 0.84 / 0.90 / 0.50 / 0.90 |
+| 2. unseen, with a healthy reference | all 78 numbers | mlp | 77.1% | 61.8% | 0.794 | 0.150 | 0.157 | 0.84 / 0.91 / 0.52 / 0.90 |
+| 2. unseen, with a healthy reference | loudness only | softmax | 82.3% | 69.1% | 0.801 | 0.128 | 0.158 | 0.99 / 0.87 / 0.72 / 0.61 |
+| 2. unseen, with a healthy reference | loudness only | mlp | 81.2% | 67.2% | 0.800 | 0.099 | 0.130 | 0.99 / 0.87 / 0.72 / 0.61 |
+| 2. unseen, with a healthy reference | level removed (77) | softmax | 75.0% | 58.5% | 0.726 | 0.151 | 0.121 | 0.79 / 0.81 / 0.53 / 0.77 |
+| 2. unseen, with a healthy reference | level removed (77) | mlp | 74.9% | 58.5% | 0.725 | 0.150 | 0.114 | 0.79 / 0.81 / 0.54 / 0.76 |
+| 2. unseen, with a healthy reference | loudness + level removed | softmax | 79.5% | 65.3% | 0.803 | 0.126 | 0.144 | 0.88 / 0.90 / 0.57 / 0.85 |
+| 2. unseen, with a healthy reference | loudness + level removed | mlp | 79.7% | 65.6% | 0.809 | 0.125 | 0.140 | 0.89 / 0.90 / 0.59 / 0.85 |
+| 3. known machine, new blocks | all 78 numbers | softmax | 92.4% | 89.9% | 0.952 | 0.051 | 0.052 | 0.88 / 0.97 / 0.98 / 0.98 |
+| 3. known machine, new blocks | all 78 numbers | mlp | 93.7% | 91.7% | 0.962 | 0.035 | 0.043 | 0.90 / 0.98 / 0.99 / 0.98 |
+| 3. known machine, new blocks | loudness only | softmax | 83.1% | 71.0% | 0.796 | 0.123 | 0.125 | 0.98 / 0.88 / 0.71 / 0.62 |
+| 3. known machine, new blocks | loudness only | mlp | 81.5% | 69.9% | 0.784 | 0.109 | 0.107 | 0.96 / 0.86 / 0.70 / 0.62 |
+| 3. known machine, new blocks | level removed (77) | softmax | 90.0% | 87.2% | 0.940 | 0.058 | 0.064 | 0.86 / 0.96 / 0.97 / 0.97 |
+| 3. known machine, new blocks | level removed (77) | mlp | 90.9% | 88.5% | 0.953 | 0.044 | 0.044 | 0.89 / 0.97 / 0.98 / 0.98 |
+| 3. known machine, new blocks | loudness + level removed | softmax | 93.9% | 91.6% | 0.965 | 0.043 | 0.045 | 0.94 / 0.98 / 0.97 / 0.97 |
+| 3. known machine, new blocks | loudness + level removed | mlp | 93.9% | 92.0% | 0.968 | 0.040 | 0.044 | 0.95 / 0.98 / 0.98 / 0.97 |
+
 ![fans](p04_gradlab/outputs/machine_fan.png)
+![pumps](p04_gradlab/outputs/machine_pump.png)
 
 ### Does it learn anything beyond loudness?
 
@@ -130,11 +162,25 @@ This compares "loudness + level removed" with "loudness only" on the same clips.
 | 3. known machine, new blocks | softmax | +0.089 | +0.036 to +0.145 |
 | 3. known machine, new blocks | mlp | +0.097 | +0.037 to +0.163 |
 
+**Pumps**
+
+| Tested on | Model | Change in AUC | 95% interval |
+|---|---|---|---|
+| 1. unseen machine | softmax | +0.104 | +0.022 to +0.200 |
+| 1. unseen machine | mlp | +0.170 | +0.078 to +0.278 |
+| 2. unseen, with a healthy reference | softmax | +0.002 | -0.084 to +0.092 |
+| 2. unseen, with a healthy reference | mlp | +0.008 | -0.076 to +0.097 |
+| 3. known machine, new blocks | softmax | +0.169 | +0.099 to +0.245 |
+| 3. known machine, new blocks | mlp | +0.184 | +0.111 to +0.262 |
+
 Softmax, in words:
 
 - Fans, 1. unseen machine: adding the shape of the sound to loudness **hurts** (-0.11 AUC).
 - Fans, 2. unseen, with a healthy reference: adding the shape of the sound to loudness **hurts** (-0.11 AUC).
 - Fans, 3. known machine, new blocks: adding the shape of the sound to loudness **helps** (+0.09 AUC).
+- Pumps, 1. unseen machine: adding the shape of the sound to loudness **helps** (+0.10 AUC).
+- Pumps, 2. unseen, with a healthy reference: adding the shape of the sound to loudness **makes no clear difference** (+0.00 AUC).
+- Pumps, 3. known machine, new blocks: adding the shape of the sound to loudness **helps** (+0.17 AUC).
 
 ## 6. Planted mistakes
 
@@ -146,6 +192,6 @@ Softmax, in words:
 | `no-zero-grad` | digit accuracy, validation | 0.943 | 0.61 | old gradients pile up, so the steps grow without limit |
 | `wrong-tanh-grad` | gradient check error, first layer | 1.73e-10 | 0.403 | training still runs; only the check sees it |
 | `probs-as-logits` | digit training loss after 10 epochs | 0.166 | 0.636 | softmax applied twice flattens the gradient |
-| `random-split` | fan AUC, known machines, level removed | 0.913 | 0.918 | neighbouring clips leak across the split |
+| `random-split` | fan AUC, known machines, level removed | 0.913 | 0.918 | expected to look better; here it does not show at all |
 | `gain` | fan accuracy, loudness only, microphone +12 dB | 0.814 | 0.286 | a loudness meter calls every clip failing |
 | `shuffled-labels` | fan AUC, known machines | 0.929 | 0.412 | nothing to learn, so the score must be near 0.5 |
