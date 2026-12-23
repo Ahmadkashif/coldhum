@@ -86,3 +86,7 @@ The slowest command is `machine --type fan`: 6 min 8 s in one process. With `--w
 ## Licence
 
 Code and docs: MIT (see `LICENSE`). Third-party data and anything derived from it keep their own licences, listed in `NOTICE.md`.
+
+## Contributing
+
+Commits and pull requests follow `~/Desktop/code/GITHUB-WORKFLOW.md`. Read it before any git or GitHub command.
