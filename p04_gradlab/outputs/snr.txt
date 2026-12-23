@@ -1,0 +1,36 @@
+$ ./vl -m p04_gradlab snr
+
+== Guess the SNR of a recording from 7 numbers ==
+input (standardized)     solved at once  walked downhill
+-----------------------  --------------  ---------------
+quiet level (10th pct)          22.3347          22.3347
+middle level (50th pct)        -28.1600         -28.1600
+loud level (90th pct)            4.4618           4.4618
+flatness mean                   -1.0536          -1.0536
+flatness spread                  2.1045           2.1045
+crossings mean                   2.1642           2.1642
+crossings spread                -0.3052          -0.3052
+bias                             8.7500           8.7500
+largest gap between the two                        2.9e-13 after 60000 steps (must be below 1e-3)
+mean error on 200 new recordings                   3.18 dB
+mean error of always guessing the average          6.25 dB
+true SNR (dB)  mean error (dB)
+-------------  ---------------
+            0             2.62
+            5             2.78
+           10             3.55
+           20             3.77
+
+== Learning rate (the largest stable one is 0.249) ==
+fraction of the limit  loss at start  loss at end  steps run
+---------------------  -------------  -----------  ---------
+                 0.01          131.2        24.69        400
+                  0.1          131.2        11.56        400
+                  0.9          131.2        4.097        400
+                 1.05          131.2    1.084e+12        131
+
+== Why standardize: the shape of the bowl ==
+inputs        steepest  flattest  condition number  loss after 400 steps  best possible
+------------  --------  --------  ----------------  --------------------  -------------
+standardized      8.04    0.0187               429                  5.46           3.70
+raw           8.39e+03  0.000453          1.85e+07                 21.58           3.70

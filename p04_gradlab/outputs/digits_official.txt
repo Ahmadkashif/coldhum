@@ -1,0 +1,12 @@
+$ ./vl -m p04_gradlab digits
+
+== Digits, official split ==
+right %               official  mean
+--------------------  --------  ----
+nearest average (P2)      83.7  83.7
+softmax                   96.7  96.7
+mlp                       98.0  98.0
+softmax: right on its own training clips           98.8 %
+mlp: right on its own training clips               100.0 %
+softmax mistakes: 8 heard as 6 (3x), 6 heard as 3 (2x), 9 heard as 7 (1x), 5 heard as 3 (1x), 4 heard as 5 (1x)
+mlp mistakes: 8 heard as 6 (2x), 6 heard as 3 (2x), 5 heard as 3 (1x), 1 heard as 5 (1x)

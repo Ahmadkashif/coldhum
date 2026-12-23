@@ -1,0 +1,34 @@
+$ ./vl -m p04_gradlab gradcheck
+
+== Hand-written gradient against a nudge of 1e-05 ==
+model         weights  relative error  verdict
+------------  -------  --------------  -------
+linear        w               1.5e-11  ok
+softmax       W0              9.3e-11  ok
+softmax       b0              2.3e-10  ok
+mlp 6 tanh    W0              1.8e-10  ok
+mlp 6 tanh    b0              2.0e-10  ok
+mlp 6 tanh    W1              1.2e-10  ok
+mlp 6 tanh    b1              1.2e-10  ok
+mlp 6-5 relu  W0              1.5e-10  ok
+mlp 6-5 relu  b0              2.4e-10  ok
+mlp 6-5 relu  W1              9.3e-11  ok
+mlp 6-5 relu  b1              1.3e-10  ok
+mlp 6-5 relu  W2              6.4e-11  ok
+mlp 6-5 relu  b2              1.6e-10  ok
+
+== Worst error for each nudge size (network) ==
+nudge  worst error
+-----  -----------
+1e-01      2.2e-01
+1e-02      9.4e-02
+1e-03      1.7e-02
+1e-04      2.2e-03
+1e-05      2.4e-10
+1e-06      2.1e-09
+1e-07      2.0e-08
+1e-08      2.1e-07
+1e-09      2.6e-06
+1e-10      1.8e-05
+1e-11      1.9e-04
+1e-12      2.5e-03

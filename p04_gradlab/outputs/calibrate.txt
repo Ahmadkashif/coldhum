@@ -1,0 +1,23 @@
+$ ./vl -m p04_gradlab calibrate
+
+== Digits: temperature fitted on validation clips of the training speakers ==
+tested on      model    T     right %  says %  says % with T  ECE    ECE with T
+-------------  -------  ----  -------  ------  -------------  -----  ----------
+same speakers  softmax  0.58     96.7    90.7           96.0  0.065       0.017
+same speakers  mlp      0.63     98.0    94.8           97.7  0.037       0.008
+new speakers   softmax  0.48     69.1    78.4           89.3  0.093       0.203
+new speakers   mlp      0.56     67.7    81.3           88.9  0.136       0.213
+
+== Entropy and KL, network, official test clips ==
+entropy when right                                 0.23 bits
+entropy when wrong                                 1.32 bits
+cross-entropy of T=2 under T=1                     0.4329 bits
+  = entropy + KL                                   0.2527 + 0.1803 bits
+  largest gap on any clip                          2.5e-16 nats (must be below 1e-9)
+
+== Machines (fan): softmax, all 78 numbers, ECE before and after temperature ==
+tested on                            ECE    ECE, T from blocks  ECE, T from left-out  T blocks  T left-out (median)
+-----------------------------------  -----  ------------------  --------------------  --------  -------------------
+1. unseen machine                    0.409               0.419                 0.267      0.73                78.76
+2. unseen, with a healthy reference  0.159               0.176                 0.229      0.74                 2.88
+3. known machine, new blocks         0.063               0.065                 0.065      1.05                 1.02

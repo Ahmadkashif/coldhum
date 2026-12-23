@@ -1,0 +1,113 @@
+$ ./vl -m p04_gradlab demo --no-pause --no-play
+
+==============================================================================
+ STEP 1 of 8  The customer's problem
+==============================================================================
+A refrigeration contractor wants an early warning before a compressor fails.
+There is no public recording of failing compressors, so this uses factory FANS
+from the MIMII set. That is the weakest customer match in the portfolio, and the
+usual fix in this trade is temperature and pressure sensors, not a microphone.
+
+==============================================================================
+ STEP 2 of 8  How a model learns: one neuron, one error
+==============================================================================
+Read down for the calculation. The gradient says how fast the loss changes when
+that number changes. Training moves each weight a little against its gradient.
+number     value    gradient
+---------  -------  --------
+x           2.0000    0.9755
+w          -0.5000   -3.9020
+b           0.2500   -1.9510
+w * x      -1.0000   -1.9510
+w * x + b  -0.7500   -1.9510
+tanh       -0.6351   -3.2703
+loss        2.6737    1.0000
+
+==============================================================================
+ STEP 3 of 8  Scores become probabilities
+==============================================================================
+Two classes, healthy and failing. The truth is failing. The gradient on the
+scores is just: probability minus truth.
+  step 0: healthy 0.731, failing 0.269, loss 1.313, gradient [+0.731, -0.731]
+  step 1: healthy 0.386, failing 0.614, loss 0.489, gradient [+0.386, -0.386]
+  step 2: healthy 0.225, failing 0.775, loss 0.255, gradient [+0.225, -0.225]
+
+==============================================================================
+ STEP 4 of 8  Eight clips from fan 06, which the model has never met
+==============================================================================
+It trained on the other three fans, on all 78 sound numbers. Which are failing?
+clip  really   chance of failing  verdict
+----  -------  -----------------  -------
+   1  healthy              98.3%  WRONG
+   2  healthy              95.5%  WRONG
+   3  healthy              98.7%  WRONG
+   4  healthy              95.0%  WRONG
+   5  FAILING              43.5%  WRONG
+   6  FAILING              74.7%  right
+   7  FAILING              94.7%  right
+   8  FAILING              86.6%  right
+  audio: data/mimii_fan_6dB/id_06/good/00000823.wav   (healthy fan, clip 1)
+  audio: data/mimii_fan_6dB/id_06/faulty/00000117.wav   (failing fan, clip 5)
+
+==============================================================================
+ STEP 5 of 8  What did its probabilities really mean?
+==============================================================================
+All four fans, each scored by a model that never met it. If the model were honest,
+both bars of each pair would be the same length.
+  said  13%  ####
+  true  17%  #####   (199 clips)
+  said  29%  #########
+  true  24%  #######   (275 clips)
+  said  49%  ###############
+  true  46%  ##############   (165 clips)
+  said  69%  #####################
+  true  64%  ###################   (116 clips)
+  said  97%  #############################
+  true  23%  #######   (645 clips)
+average gap (ECE), averaged per fan                0.409
+
+==============================================================================
+ STEP 6 of 8  Temperature: one dial that softens every answer
+==============================================================================
+Fitted on training fans the model had also not met, so it learns how wrong the
+model gets on new fans. Above 1 it moves every answer towards 50%. It can't change
+which clip looks worse, so a reversed order stays reversed.
+fan  temperature  ECE before  ECE after  AUC before  AUC after
+---  -----------  ----------  ---------  ----------  ---------
+ 00           49        0.71       0.24        0.54       0.54
+ 02          100        0.15       0.21        0.74       0.74
+ 04          100        0.03       0.28        0.78       0.78
+ 06           58        0.75       0.33        0.13       0.13
+Fan 06 has an AUC near 0: healthy clips score as worse than failing ones. No dial fixes that.
+
+==============================================================================
+ STEP 7 of 8  The share of failing clips was our choice
+==============================================================================
+We score 100 failing clips for every 250 healthy ones, about 2 in 7. In the field,
+faults are rarer. If 2% of machines were failing, the same evidence would mean:
+model says  restated
+----------  --------
+       50%      4.9%
+       90%     31.5%
+       99%     83.5%
+The 2% is an assumption. Change it with --prior.
+
+==============================================================================
+ STEP 8 of 8  The verdict
+==============================================================================
+The first row is the headline. AUC is the chance that a failing clip scores above a
+healthy one: 0.5 is guessing, 1.0 is perfect.
+
+fans, average of four machines (always saying healthy is right 71% of the time)
+tested on                            features                  right %  AUC   ECE
+-----------------------------------  ------------------------  -------  ----  ----
+1. unseen machine                    all 78 numbers                 49  0.55  0.41
+1. unseen machine                    loudness only                  77  0.78  0.23
+1. unseen machine                    loudness + level removed       54  0.67  0.38
+2. unseen, with a healthy reference  all 78 numbers                 76  0.61  0.16
+2. unseen, with a healthy reference  loudness only                  81  0.90  0.15
+2. unseen, with a healthy reference  loudness + level removed       79  0.79  0.12
+3. known machine, new blocks         all 78 numbers                 89  0.93  0.06
+3. known machine, new blocks         loudness only                  90  0.88  0.08
+3. known machine, new blocks         loudness + level removed       94  0.97  0.05
+(no pump results saved)

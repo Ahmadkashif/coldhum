@@ -1,0 +1,40 @@
+$ ./vl -m p04_gradlab machine
+
+== Healthy or failing: 4 fans, 1400 scored clips, planted fault: none ==
+tested on                            features                  model    right %  balanced %  AUC    95% interval  ECE    ECE with T  AUC 00  AUC 02  AUC 04  AUC 06
+-----------------------------------  ------------------------  -------  -------  ----------  -----  ------------  -----  ----------  ------  ------  ------  ------
+1. unseen machine                    loudness only             softmax     76.9        66.2  0.779  0.66 to 0.89  0.235       0.246    0.65    0.70    0.76    1.00
+1. unseen machine                    all 78 numbers            softmax     48.6        53.3  0.546  0.48 to 0.61  0.409       0.267    0.54    0.74    0.78    0.13
+1. unseen machine                    level removed (77)        softmax     50.9        55.5  0.541  0.47 to 0.61  0.400       0.266    0.53    0.73    0.80    0.11
+1. unseen machine                    loudness + level removed  softmax     54.5        59.5  0.668  0.58 to 0.75  0.377       0.298    0.57    0.74    0.85    0.51
+1. unseen machine                    loudness only             mlp         75.3        65.1  0.778  0.66 to 0.89  0.242       0.233    0.65    0.70    0.76    1.00
+1. unseen machine                    all 78 numbers            mlp         48.6        53.5  0.546  0.48 to 0.61  0.401       0.269    0.54    0.74    0.78    0.12
+1. unseen machine                    level removed (77)        mlp         51.0        55.6  0.541  0.47 to 0.61  0.384       0.273    0.53    0.73    0.80    0.10
+1. unseen machine                    loudness + level removed  mlp         55.1        60.8  0.683  0.59 to 0.77  0.367       0.298    0.58    0.74    0.86    0.54
+2. unseen, with a healthy reference  loudness only             softmax     81.4        69.5  0.898  0.84 to 0.95  0.154       0.160    0.85    0.95    0.79    1.00
+2. unseen, with a healthy reference  all 78 numbers            softmax     76.4        61.0  0.615  0.55 to 0.68  0.159       0.229    0.54    0.83    0.84    0.24
+2. unseen, with a healthy reference  level removed (77)        softmax     77.2        62.4  0.617  0.55 to 0.68  0.155       0.232    0.53    0.84    0.84    0.25
+2. unseen, with a healthy reference  loudness + level removed  softmax     78.6        65.8  0.792  0.73 to 0.85  0.116       0.165    0.64    0.87    0.90    0.76
+2. unseen, with a healthy reference  loudness only             mlp         75.8        68.1  0.886  0.81 to 0.95  0.232       0.226    0.79    0.97    0.79    1.00
+2. unseen, with a healthy reference  all 78 numbers            mlp         75.4        59.5  0.615  0.55 to 0.68  0.159       0.196    0.54    0.82    0.85    0.24
+2. unseen, with a healthy reference  level removed (77)        mlp         77.2        62.3  0.618  0.55 to 0.68  0.153       0.215    0.54    0.84    0.85    0.24
+2. unseen, with a healthy reference  loudness + level removed  mlp         80.4        67.8  0.795  0.73 to 0.86  0.112       0.165    0.61    0.88    0.91    0.79
+3. known machine, new blocks         loudness only             softmax     90.1        83.1  0.884  0.83 to 0.94  0.079       0.077    0.87    0.87    0.80    1.00
+3. known machine, new blocks         all 78 numbers            softmax     89.4        84.2  0.929  0.90 to 0.96  0.063       0.065    0.81    0.96    0.98    0.97
+3. known machine, new blocks         level removed (77)        softmax     87.6        81.6  0.913  0.88 to 0.94  0.061       0.065    0.80    0.96    0.95    0.95
+3. known machine, new blocks         loudness + level removed  softmax     93.6        90.5  0.973  0.95 to 0.99  0.048       0.047    0.92    0.99    0.99    1.00
+3. known machine, new blocks         loudness only             mlp         90.4        83.8  0.879  0.81 to 0.94  0.069       0.069    0.87    0.84    0.81    1.00
+3. known machine, new blocks         all 78 numbers            mlp         92.1        88.2  0.955  0.93 to 0.97  0.048       0.047    0.88    0.97    0.99    0.98
+3. known machine, new blocks         level removed (77)        mlp         90.6        86.1  0.939  0.91 to 0.96  0.046       0.058    0.85    0.97    0.97    0.97
+3. known machine, new blocks         loudness + level removed  mlp         94.3        91.5  0.977  0.96 to 0.99  0.039       0.038    0.92    0.99    0.99    1.00
+always saying healthy: right                       71.4 %
+
+== Does the sound's shape add anything to a loudness meter? (AUC with both, minus loudness only) ==
+tested on                            model    change in AUC  95% interval      verdict
+-----------------------------------  -------  -------------  ----------------  -------
+1. unseen machine                    softmax         -0.111  -0.180 to -0.041  hurts
+1. unseen machine                    mlp             -0.096  -0.164 to -0.025  hurts
+2. unseen, with a healthy reference  softmax         -0.106  -0.164 to -0.041  hurts
+2. unseen, with a healthy reference  mlp             -0.090  -0.159 to -0.015  hurts
+3. known machine, new blocks         softmax         +0.089  +0.036 to +0.145  helps
+3. known machine, new blocks         mlp             +0.097  +0.037 to +0.163  helps
